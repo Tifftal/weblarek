@@ -1,7 +1,7 @@
 import type { IBuyer, TBuyerErrors, TPayment } from '../../types';
 
 export class Buyer {
-    protected payment: TPayment = '';
+    protected payment: TPayment | null = null;
     protected address = '';
     protected phone = '';
     protected email = '';
@@ -23,7 +23,7 @@ export class Buyer {
     }
 
     clear(): void {
-        this.payment = '';
+        this.payment = null;
         this.address = '';
         this.phone = '';
         this.email = '';

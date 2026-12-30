@@ -14,10 +14,10 @@ export interface IProduct {
     price: number | null;
 }
 
-export type TPayment = 'online' | 'offline' | '';
+export type TPayment = 'card' | 'cash';
 
 export interface IBuyer {
-    payment: TPayment;
+    payment: TPayment | null;
     email: string;
     phone: string;
     address: string;
@@ -31,7 +31,7 @@ export interface IProductList {
 }
 
 export interface IOrder extends IBuyer {
-    payment: Exclude<TPayment, ''>;
+    payment: TPayment;
     total: number;
     items: IProduct['id'][];
 }
